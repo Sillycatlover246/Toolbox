@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Enter{% endblock %}
+
+{% block content %}
+<h1>Enter</h1>
+
+<form method="post" class="card">
+    {{ form.csrf_token }}
+    <label>
+        {{ form.access_code.label }}
+        {{ form.access_code(size=32, autocomplete="current-password") }}
+    </label>
+
+    <div class="actions">
+        {{ form.submit() }}
+    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="layout">
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="brand">Toolbox</div>
+            <div class="brand-sub">Tools used by Mr Epstein himself</div>
+        </div>
+
+        <nav class="nav">
+            <div class="nav-title">Favorites</div>
+
+            {% if favorites and favorites|length > 0 %}
+            {% for tool in favorites %}
+            <a class="nav-item" href="{{ url_for(tool.endpoint) }}">
+                <div class="nav-item-name">{{ tool.name|e }}</div>
+                <div class="nav-item-desc">{{ tool.description|e }}</div>
+            </a>
+            {% endfor %}
+            {% else %}
+            <div class="empty">
+                No favorites yet.
+                <div class="empty-sub">Click the star on a tool to add it here.</div>
+            </div>
+            {% endif %}
+        </nav>
+
+        <div class="sidebar-footer">
+            <form method="post" action="{{ url_for('auth.logout') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="btn btn-secondary w-full" type="submit">Logout</button>
+            </form>
+        </div>
+    </aside>
+
+    <main class="main">
+        <div class="main-header">
+            <h1 class="main-title">Dashboard</h1>
+            <p class="main-subtitle">All tools</p>
+        </div>
+
+        <section class="cards">
+            {% for tool in tools %}
+            <article class="card">
+                <div class="card-top">
+                    <div class="card-title-row">
+                        <h2 class="card-title">{{ tool.name|e }}</h2>
+
+                        <form method="post"
+                            action="{{ url_for('tools.toggle_favorite', key=tool.key, next=url_for('tools.dashboard')) }}"
+                            class="star-form">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                            {% set is_fav = (tool.key in fav_keys) %}
+                            <button type="submit" class="star-btn {{ 'is-fav' if is_fav else '' }}"
+                                aria-label="{{ 'Remove from favorites' if is_fav else 'Add to favorites' }}"
+                                title="{{ 'Remove from favorites' if is_fav else 'Add to favorites' }}">
+                                <!-- Inline SVG star -->
+                                <svg viewBox="0 0 24 24" class="star-icon" aria-hidden="true">
+                                    <path
+                                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+
+                    <p class="card-desc">{{ tool.description|e }}</p>
+                </div>
+
+                <div class="card-actions">
+                    <a class="btn btn-primary" href="{{ url_for(tool.endpoint) }}">Open</a>
+                </div>
+            </article>
+            {% endfor %}
+        </section>
+    </main>
+</div>
+{% endblock %}

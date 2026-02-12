@@ -1,0 +1,829 @@
+:root {
+    --bg: #0b1220;
+    --panel: #0f1a2e;
+    --panel2: #0d172a;
+    --border: rgba(255, 255, 255, .10);
+    --text: rgba(255, 255, 255, .92);
+    --muted: rgba(255, 255, 255, .68);
+    --primary: #3b82f6;
+    --primary2: #2563eb;
+
+    --gold: #ffb300;
+    --gold2: #ffb300;
+
+    --radius: 16px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    color: var(--text);
+    background: linear-gradient(180deg, #0b1220 0%, #0a1020 100%);
+}
+
+
+.container {
+    max-width: 1200px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+/* Layout */
+.layout {
+    display: flex;
+    gap: 16px;
+    min-height: calc(100vh - 48px);
+}
+
+/* Sidebar */
+.sidebar {
+    width: 320px;
+    flex: 0 0 320px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    background: rgba(15, 26, 46, .75);
+    border-radius: var(--radius);
+    backdrop-filter: blur(12px);
+    overflow: hidden;
+}
+
+.sidebar-header {
+    padding: 18px 18px 14px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(13, 23, 42, .6);
+}
+
+.brand {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.brand-sub {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.3;
+}
+
+.nav {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow: auto;
+}
+
+.nav-title {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 4px 6px 2px;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: var(--text);
+    padding: 12px 12px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: rgba(13, 23, 42, .35);
+    transition: transform .08s ease, border-color .12s ease, background .12s ease;
+}
+
+.nav-item:hover {
+    transform: translateY(-1px);
+    border-color: rgba(255, 255, 255, .18);
+    background: rgba(13, 23, 42, .55);
+}
+
+.nav-item-name {
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.nav-item-desc {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.35;
+}
+
+.empty {
+    border: 1px dashed rgba(255, 255, 255, .18);
+    border-radius: 14px;
+    padding: 12px;
+    color: rgba(255, 255, 255, .78);
+    background: rgba(13, 23, 42, .25);
+    line-height: 1.35;
+}
+
+.empty-sub {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 12px;
+    border-top: 1px solid var(--border);
+    background: rgba(13, 23, 42, .6);
+}
+
+/* Page topbar (Back button) */
+.page-topbar {
+    display: flex;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: rgba(13, 23, 42, .35);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform .08s ease, background .12s ease, border-color .12s ease;
+}
+
+.back-btn:hover {
+    transform: translateY(-1px);
+    background: rgba(13, 23, 42, .55);
+    border-color: rgba(255, 255, 255, .20);
+}
+
+.back-icon {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: .9;
+}
+
+/* Main */
+.main {
+    flex: 1 1 auto;
+    border: 1px solid var(--border);
+    background: rgba(15, 26, 46, .55);
+    border-radius: var(--radius);
+    backdrop-filter: blur(12px);
+    overflow: hidden;
+}
+
+.main-header {
+    padding: 18px 18px 14px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(13, 23, 42, .35);
+}
+
+.main-title {
+    margin: 0;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+}
+
+.main-subtitle {
+    margin: 6px 0 0;
+    color: var(--muted);
+}
+
+/* Cards */
+.cards {
+    padding: 16px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.card {
+    border: 1px solid var(--border);
+    background: rgba(13, 23, 42, .30);
+    border-radius: 16px;
+    padding: 14px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 140px;
+}
+
+.card-title-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.card-title {
+    margin: 0 0 6px 0;
+    font-size: 16px;
+}
+
+.card-desc {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.4;
+}
+
+.card-actions {
+    margin-top: auto;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Buttons */
+.btn {
+    border: 1px solid transparent;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: var(--primary2);
+}
+
+.btn-secondary {
+    background: transparent;
+    border-color: var(--border);
+    color: var(--text);
+}
+
+.btn-secondary:hover {
+    border-color: rgba(255, 255, 255, .20);
+}
+
+/* Star favorite button */
+.star-form {
+    margin: 0;
+}
+
+.star-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: 1px solid rgb(255, 179, 0);
+    background: rgba(177, 138, 47, 0.06);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition: transform .08s ease, background .12s ease, border-color .12s ease;
+}
+
+.star-btn:hover {
+    transform: translateY(-1px);
+    background: rgba(245, 196, 81, .10);
+    border-color: rgb(255, 179, 0);
+}
+
+.star-icon {
+    width: 20px;
+    height: 20px;
+    fill: transparent;
+    stroke: var(--gold);
+    stroke-width: 1.8;
+}
+
+.star-btn.is-fav {
+    background: rgba(245, 196, 81, .18);
+    border-color: rgb(255, 179, 0);
+}
+
+.star-btn.is-fav .star-icon {
+    fill: var(--gold);
+    stroke: var(--gold2);
+}
+
+/* Utilities */
+.w-full {
+    width: 100%;
+}
+
+/* Flash messages (from base.html) */
+.flash-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 12px;
+}
+
+.flash {
+    padding: 10px;
+    border-radius: 12px;
+    margin: 8px 0;
+    border: 1px solid var(--border);
+    background: rgba(13, 23, 42, .35);
+}
+
+.flash-error {
+    border-color: rgba(239, 68, 68, 0.55);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        flex: 0 0 auto;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Calculator page (no forced vertical centering) */
+.calc-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 12px 0 10px;
+    margin: 0;
+}
+
+
+.calc {
+    width: min(420px, 100%);
+    border: 1px solid var(--border);
+    background: rgba(15, 26, 46, .55);
+    border-radius: 18px;
+    backdrop-filter: blur(12px);
+    overflow: hidden;
+}
+
+.calc-display {
+    padding: 18px 16px 14px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(13, 23, 42, .35);
+}
+
+.calc-expression {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-align: right;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
+}
+
+.calc-result {
+    margin-top: 6px;
+    min-height: 18px;
+    color: var(--muted);
+    text-align: right;
+    font-size: 14px;
+}
+
+.calc-keys {
+    padding: 14px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.calc-btn {
+    border: 1px solid var(--border);
+    background: rgba(13, 23, 42, .35);
+    color: var(--text);
+    border-radius: 14px;
+    padding: 14px 0;
+    font-weight: 800;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform .06s ease, background .12s ease, border-color .12s ease;
+}
+
+.calc-btn:hover {
+    transform: translateY(-1px);
+    background: rgba(13, 23, 42, .55);
+    border-color: rgba(255, 255, 255, .20);
+}
+
+.calc-btn:active {
+    transform: translateY(0px);
+}
+
+.calc-btn-op {
+    border-color: rgba(59, 130, 246, .35);
+    background: rgba(59, 130, 246, .12);
+}
+
+.calc-btn-muted {
+    color: rgba(255, 255, 255, .78);
+}
+
+.calc-btn-eq {
+    border-color: rgba(245, 196, 81, .45);
+    background: rgba(245, 196, 81, .18);
+}
+
+.calc-hint {
+    padding: 0 16px 14px;
+    color: var(--muted);
+    font-size: 12.5px;
+}
+
+/* Bigger calculator */
+.calc-lg {
+    width: min(560px, 100%);
+}
+
+.calc-lg .calc-expression {
+    font-size: 34px;
+}
+
+.calc-lg .calc-btn {
+    padding: 18px 0;
+    font-size: 18px;
+}
+
+/* Advanced + Graph panels */
+.math-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 11px;
+}
+
+@media (max-width: 980px) {
+    .math-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.panel {
+    border: 1px solid var(--border);
+    background: rgba(15, 26, 46, .55);
+    border-radius: 16px;
+    padding: 14px;
+    backdrop-filter: blur(12px);
+}
+
+.panel-title {
+    margin: 0 0 6px;
+    font-size: 16px;
+}
+
+.panel-sub {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.panel-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.input {
+    border: 1px solid var(--border);
+    background: rgba(13, 23, 42, .35);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 10px 12px;
+    outline: none;
+}
+
+.input:focus {
+    border-color: rgba(255, 255, 255, .22);
+}
+
+.btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.range-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.panel-error {
+    margin-top: 10px;
+    border: 1px solid rgba(239, 68, 68, 0.55);
+    background: rgba(239, 68, 68, 0.10);
+    border-radius: 12px;
+    padding: 10px;
+}
+
+.panel-out {
+    margin-top: 10px;
+    border: 1px solid var(--border);
+    background: rgba(13, 23, 42, .25);
+    border-radius: 12px;
+    padding: 10px;
+}
+
+.panel-out-label {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.panel-pre {
+    margin: 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px;
+    color: var(--text);
+}
+
+.graph {
+    margin-top: 10px;
+    border: 1px solid var(--border);
+    background: rgba(13, 23, 42, .20);
+    border-radius: 12px;
+    padding: 10px;
+    overflow: hidden;
+}
+
+.graph img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+}
+
+/* Advanced Math redesigned output box */
+.adv-output {
+    margin-top: 12px;
+    border: 1px solid var(--border);
+    background: rgba(13, 23, 42, .25);
+    border-radius: 12px;
+    padding: 10px;
+}
+
+.adv-output-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.adv-output-title {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.adv-output-mode {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.adv-pre {
+    margin: 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px;
+    color: var(--text);
+}
+
+/* Output state colors */
+.adv-output.is-error {
+    border-color: rgba(239, 68, 68, 0.55);
+    background: rgba(239, 68, 68, 0.10);
+}
+
+.adv-output.is-ok {
+    border-color: rgba(34, 197, 94, 0.35);
+    background: rgba(34, 197, 94, 0.08);
+}
+
+/* Converter */
+.converter-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 12px 0 18px;
+}
+
+.converter-panel {
+    width: min(760px, 100%);
+}
+
+/* Animated background layer */
+#bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+}
+
+#bg::before {
+
+    content: "";
+    position: absolute;
+    inset: -60px;
+
+    background:
+        radial-gradient(1200px 900px at 20% 20%, rgba(255, 58, 209, 0.349), transparent 55%),
+        radial-gradient(1100px 800px at 80% 30%, rgba(140, 70, 255, 0.35), transparent 60%),
+        radial-gradient(1000px 700px at 60% 80%, rgba(0, 190, 255, 0.18), transparent 60%),
+        linear-gradient(180deg, #05030c 0%, #070612 55%, #04030a 100%);
+
+    filter: saturate(1.35) contrast(1.1);
+    animation: gradientShift 18s ease-in-out infinite alternate;
+    pointer-events: none;
+    will-change: transform;
+
+}
+
+@keyframes gradientShift {
+    0% {
+        transform: scale(1) translateY(0px);
+    }
+
+    100% {
+        transform: scale(1.05) translateY(-20px);
+    }
+}
+
+
+/* Optional: subtle dark veil to keep UI readable */
+#bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.20);
+    pointer-events: none;
+}
+
+/* Keep site content above the background */
+.app-shell {
+    position: relative;
+    z-index: 1;
+}
+
+/* Remove/override existing body background */
+body {
+    background: #070612;
+    /* fallback if JS fails */
+}
+
+/* =========================
+   THEME OVERRIDES (Steam-ish)
+   Put at END of file
+   ========================= */
+
+:root {
+    --ui-text: rgba(255, 255, 255, 0.92);
+    --ui-muted: rgba(255, 255, 255, 0.62);
+
+    --ui-border: rgba(255, 255, 255, 0.08);
+    --ui-border-strong: rgba(255, 255, 255, 0.12);
+
+    --ui-panel-base: rgba(16, 18, 30, 0.78);
+    --ui-panel-base-2: rgba(12, 14, 24, 0.72);
+
+    /* Strong near top, fades downward */
+    --ui-panel-tint: radial-gradient(1200px 520px at 35% 0%,
+            rgba(255, 58, 210, 0.18),
+            rgba(140, 70, 255, 0.12) 45%,
+            rgba(0, 0, 0, 0) 75%);
+
+    --ui-accent: rgba(255, 58, 210, 0.85);
+    --ui-accent-2: rgba(140, 70, 255, 0.75);
+
+    --ui-btn: rgba(255, 255, 255, 0.06);
+    --ui-btn-hover: rgba(255, 255, 255, 0.10);
+    --ui-btn-primary: rgba(255, 58, 210, 0.22);
+    --ui-btn-primary-hover: rgba(255, 58, 210, 0.30);
+}
+
+/* Step 2: global text */
+body {
+    color: var(--ui-text);
+}
+
+.muted,
+.subtle,
+.panel-sub {
+    color: var(--ui-muted);
+}
+
+/* Step 3: apply Steam-like tint to your existing UI panels/cards */
+/* These class names match what we used earlier in this chat (.panel, .sidebar, .main, .tool-card, .calc, .converter-panel). */
+.panel,
+.sidebar,
+.main,
+.tool-card,
+.calc,
+.converter-panel {
+    background: var(--ui-panel-tint), var(--ui-panel-base) !important;
+    border: 1px solid var(--ui-border) !important;
+    color: var(--ui-text);
+}
+
+/* Optional: if you also have other “panel-like” containers from our earlier layout */
+.main-panel,
+.dashboard-shell {
+    background: var(--ui-panel-tint), var(--ui-panel-base-2) !important;
+    border: 1px solid var(--ui-border) !important;
+    color: var(--ui-text);
+}
+
+/* Step 4: buttons recolor (keeps your sizing/spacing from the old CSS) */
+.btn,
+button.btn {
+    background: var(--ui-btn) !important;
+    border: 1px solid var(--ui-border) !important;
+    color: var(--ui-text) !important;
+}
+
+.btn:hover,
+button.btn:hover {
+    background: var(--ui-btn-hover) !important;
+    border-color: var(--ui-border-strong) !important;
+}
+
+.btn-primary {
+    background: var(--ui-btn-primary) !important;
+    border: 1px solid rgba(255, 58, 210, 0.35) !important;
+    color: var(--ui-text) !important;
+}
+
+.btn-primary:hover {
+    background: var(--ui-btn-primary-hover) !important;
+    border-color: rgba(255, 58, 210, 0.45) !important;
+}
+
+/* Step 5: calculator operator buttons (remove blue vibe) */
+.calc-btn-op {
+    background: rgba(140, 70, 255, 0.18) !important;
+    border-color: rgba(140, 70, 255, 0.28) !important;
+}
+
+.calc-btn-op:hover {
+    background: rgba(140, 70, 255, 0.24) !important;
+    border-color: rgba(140, 70, 255, 0.40) !important;
+}
+
+/* Step 6: inputs */
+.input,
+input,
+select,
+textarea {
+    background: rgba(0, 0, 0, 0.22) !important;
+    border: 1px solid var(--ui-border) !important;
+    color: var(--ui-text) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: rgba(255, 58, 210, 0.45) !important;
+    box-shadow: 0 0 0 3px rgba(255, 58, 210, 0.12) !important;
+}

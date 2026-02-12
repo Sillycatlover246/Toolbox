@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}Calculator{% endblock %}
+
+{% block content %}
+<div class="page-topbar">
+    <a href="{{ url_for('tools.dashboard') }}" class="back-btn">
+        <svg viewBox="0 0 24 24" class="back-icon" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" />
+        </svg>
+        <span>Dashboard</span>
+    </a>
+</div>
+
+<div class="calc-wrap">
+    <div class="calc calc-lg" role="application" aria-label="Calculator">
+        <div class="calc-display" aria-live="polite">
+            <div class="calc-expression" id="expr">0</div>
+            <div class="calc-result" id="result"></div>
+        </div>
+
+        <div class="calc-keys" id="keys">
+            <button class="calc-btn calc-btn-muted" data-action="clear" type="button">AC</button>
+            <button class="calc-btn calc-btn-muted" data-action="backspace" type="button">⌫</button>
+            <button class="calc-btn calc-btn-muted" data-action="paren" type="button">( )</button>
+            <button class="calc-btn calc-btn-op" data-value="/" type="button">÷</button>
+
+            <button class="calc-btn" data-value="7" type="button">7</button>
+            <button class="calc-btn" data-value="8" type="button">8</button>
+            <button class="calc-btn" data-value="9" type="button">9</button>
+            <button class="calc-btn calc-btn-op" data-value="*" type="button">×</button>
+
+            <button class="calc-btn" data-value="4" type="button">4</button>
+            <button class="calc-btn" data-value="5" type="button">5</button>
+            <button class="calc-btn" data-value="6" type="button">6</button>
+            <button class="calc-btn calc-btn-op" data-value="-" type="button">−</button>
+
+            <button class="calc-btn" data-value="1" type="button">1</button>
+            <button class="calc-btn" data-value="2" type="button">2</button>
+            <button class="calc-btn" data-value="3" type="button">3</button>
+            <button class="calc-btn calc-btn-op" data-value="+" type="button">+</button>
+
+            <button class="calc-btn calc-btn-muted" data-action="percent" type="button">%</button>
+            <button class="calc-btn" data-value="0" type="button">0</button>
+            <button class="calc-btn" data-value="." type="button">.</button>
+            <button class="calc-btn calc-btn-eq" data-action="equals" type="button">=</button>
+        </div>
+
+        <div class="calc-hint">
+            Calculator keys work when you're NOT typing in a field below.
+        </div>
+    </div>
+</div>
+
+<div class="math-grid">
+    <section class="panel" id="advPanel" data-endpoint="{{ url_for('tools.calculator_advanced') }}">
+        <h2 class="panel-title">Advanced Math</h2>
+        <p class="panel-sub">
+            Examples: <code>sin(x)</code>, <code>sqrt(2)</code>, <code>(x^2 + 2x + 1)</code>, <code>log(x)</code>
+        </p>
+
+        <input type="hidden" id="csrfToken" value="{{ csrf_token() }}">
+
+        <label class="field">
+            <span>Expression (in x)</span>
+            <input class="input" id="advExpr" placeholder="e.g. (x^2 + 2x + 1)">
+        </label>
+
+        <div class="btn-row">
+            <button class="btn btn-secondary" type="button" data-action="simplify">Simplify</button>
+            <button class="btn btn-secondary" type="button" data-action="evaluate">Evaluate</button>
+            <button class="btn btn-secondary" type="button" data-action="derive">Derivative</button>
+            <button class="btn btn-secondary" type="button" data-action="integrate">Integral</button>
+            <button class="btn btn-primary" type="button" data-action="solve">Solve = 0</button>
+        </div>
+
+        <div class="adv-output" id="advOutput" aria-live="polite">
+            <div class="adv-output-head">
+                <div class="adv-output-title">Output</div>
+                <div class="adv-output-mode" id="advMode"></div>
+            </div>
+            <pre class="adv-pre" id="advText">Type an expression and click an action.</pre>
+        </div>
+    </section>
+
+
+    <section class="panel">
+        <h2 class="panel-title">Graph</h2>
+        <p class="panel-sub">Plot <code>y = f(x)</code>. Example: <code>sin(x)</code> or <code>x^2 - 4</code></p>
+
+        <form class="panel-form" id="graphForm">
+            <label class="field">
+                <span>f(x)</span>
+                <input class="input" id="gExpr" value="sin(x)" placeholder="e.g. sin(x)">
+            </label>
+
+            <div class="range-row">
+                <label class="field">
+                    <span>xmin</span>
+                    <input class="input" id="gMin" value="-10">
+                </label>
+                <label class="field">
+                    <span>xmax</span>
+                    <input class="input" id="gMax" value="10">
+                </label>
+            </div>
+
+            <button class="btn btn-primary" type="submit">Update Graph</button>
+        </form>
+
+        <div class="graph">
+            <img id="graphImg" alt="Graph" data-base="{{ url_for('tools.calculator_plot') }}" />
+        </div>
+    </section>
+</div>
+
+<script defer src="{{ url_for('static', filename='calculator.js') }}"></script>
+<script defer src="{{ url_for('static', filename='calculator_graph.js') }}"></script>
+<script defer src="{{ url_for('static', filename='calculator_advanced.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Unit Converter{% endblock %}
+
+{% block content %}
+<div class="page-topbar">
+    <a href="{{ url_for('tools.dashboard') }}" class="back-btn">
+        <svg viewBox="0 0 24 24" class="back-icon" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" />
+        </svg>
+        <span>Dashboard</span>
+    </a>
+</div>
+
+<div class="converter-wrap">
+    <section class="panel converter-panel">
+        <h2 class="panel-title">Unit Converter</h2>
+        <p class="panel-sub">Pick a category first. Conversions only work within the same category.</p>
+
+        <form method="post" class="panel-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <div class="range-row">
+                <label class="field">
+                    <span>Category</span>
+                    <select class="input" name="category" id="categorySelect">
+                        {% for key, label in categories %}
+                        <option value="{{ key }}" {% if key==category %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+
+                {% if category == "iu" %}
+                <label class="field">
+                    <span>Substance</span>
+                    <select class="input" name="substance">
+                        {% for sk, sl in substances %}
+                        <option value="{{ sk }}" {% if sk==substance %}selected{% endif %}>{{ sl }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+                {% endif %}
+            </div>
+
+            <label class="field">
+                <span>Value</span>
+                <input class="input" name="value" inputmode="decimal" placeholder="e.g. 250" value="{{ value }}">
+            </label>
+
+            <div class="range-row">
+                <label class="field">
+                    <span>From</span>
+                    <select class="input" name="from_unit">
+                        {% for uk, ul in units %}
+                        <option value="{{ uk }}" {% if uk==from_unit %}selected{% endif %}>{{ ul }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+
+                <label class="field">
+                    <span>To</span>
+                    <select class="input" name="to_unit">
+                        {% for uk, ul in units %}
+                        <option value="{{ uk }}" {% if uk==to_unit %}selected{% endif %}>{{ ul }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+            </div>
+
+            <div class="btn-row">
+                <button class="btn btn-primary" type="submit" name="do_convert" value="1">Convert</button>
+            </div>
+
+            {% if error %}
+            <div class="panel-error">{{ error }}</div>
+            {% endif %}
+
+            {% if result %}
+            <div class="adv-output is-ok" style="margin-top:12px;">
+                <div class="adv-output-head">
+                    <div class="adv-output-title">Result</div>
+                    <div class="adv-output-mode">{{ from_unit }} → {{ to_unit }}</div>
+                </div>
+                <pre class="adv-pre">{{ result }}</pre>
+            </div>
+            {% endif %}
+        </form>
+    </section>
+</div>
+<script defer src="{{ url_for('static', filename='converter.js') }}"></script>
+
+{% endblock %}
